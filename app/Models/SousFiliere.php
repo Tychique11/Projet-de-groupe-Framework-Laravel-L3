@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class SousFiliere extends Model
 {
-    use SoftDeletes;
+    use LogsActivity, SoftDeletes;
 
     protected $table = 'sous_filieres';
 
@@ -30,5 +32,14 @@ class SousFiliere extends Model
     public function pvs(): HasMany
     {
         return $this->hasMany(Pv::class);
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['filiere_id', 'code', 'nom', 'actif'])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->useLogName('referentiel');
     }
 }

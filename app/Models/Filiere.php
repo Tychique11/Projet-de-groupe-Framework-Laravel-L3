@@ -9,10 +9,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Filiere extends Model
 {
-    use SoftDeletes;
+    use LogsActivity, SoftDeletes;
 
     protected $table = 'filieres';
 
@@ -62,5 +64,14 @@ class Filiere extends Model
     public function getLibelleCompletAttribute(): string
     {
         return $this->nom.' ('.$this->cycle->libelle().')';
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['departement_id', 'code', 'nom', 'cycle', 'annee_debut', 'annee_fin', 'actif'])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->useLogName('referentiel');
     }
 }

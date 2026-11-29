@@ -134,7 +134,7 @@ Un CD n'a pas de sélecteur « filière globale » : son formulaire ne propose q
 
 - `pv.index` : `$pvs` (LengthAwarePaginator de `Pv` avec relations chargées), `$criteres` (array des filtres actifs), `$annees`, `$filieres` (déjà restreintes à l'utilisateur), `$niveaux`, `$groupes` (`['A','B','C','D','E','F']`).
 - `pv.create` / `pv.edit` : mêmes listes + `$pv` (edit seulement).
-- `pv.depot-multiple` : `$annees`, `$groupes` et `$referentiels` (structure au §9 ter).
+- `pv.depot_multiple` (route `pv.depot-multiple`) : `$annees`, `$groupes` et `$referentiels` (structure au §9 ter).
 - `pv.show` : `$pv`.  `pv.corbeille` : `$pvs` paginés (avec `suppresseur`).
 - `dashboard` : `$stats` = `['total_pv' => int, 'pv_par_filiere' => Collection, 'derniers_pv' => Collection<Pv>]`.
 - `admin.utilisateurs.index` : `$utilisateurs` (paginé, relation `filieres` chargée). `create` / `edit` : `$utilisateur` (edit seulement) et `$filieres` (filières actives, avec `code`, `nom`, `cycle`). `show` : `$utilisateur` (avec `filieres` et `createur`). Champs du formulaire (attributs `name` exacts) : `name`, `email`, `password`, `password_confirmation`, `telephone`, `filieres[]` (au moins une filière). Seuls des comptes `chef_departement` sont créés/modifiés : le rôle n'est pas un champ de formulaire ; le compte du DA ne peut pas être modifié, supprimé ni désactivé. L'activation/désactivation passe uniquement par `admin.utilisateurs.basculer` (pas de champ `is_active` dans le formulaire).

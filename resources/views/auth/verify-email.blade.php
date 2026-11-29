@@ -1,5 +1,4 @@
 <x-guest-layout titre="Vérification de l'adresse électronique">
-    <x-aide route="verification.notice" />
 
     <p class="mb-5 text-sm leading-relaxed text-muted">Vérifiez votre adresse électronique avant de continuer. Si vous n'avez pas reçu le lien, vous pouvez en demander un autre.</p>
 

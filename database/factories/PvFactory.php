@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Enums\Cycle;
 use App\Models\AnneeAcademique;
-use App\Models\Departement;
 use App\Models\Filiere;
 use App\Models\Niveau;
 use App\Models\Pv;
@@ -20,14 +19,9 @@ class PvFactory extends Factory
     {
         $utilisateur = User::query()->first() ?? User::factory()->create();
 
-        $departement = Departement::firstOrCreate(
-            ['code' => 'FACT'],
-            ['nom' => 'Département factice']
-        );
-
         $filiere = Filiere::firstOrCreate(
             ['code' => 'FACT', 'cycle' => Cycle::Licence->value],
-            ['departement_id' => $departement->id, 'nom' => 'Filière factice', 'actif' => true]
+            ['nom' => 'Filière factice', 'actif' => true]
         );
 
         $annee = AnneeAcademique::firstOrCreate(

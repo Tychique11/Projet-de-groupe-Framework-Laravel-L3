@@ -36,22 +36,14 @@
         <legend class="card-title text-base">Filières affectées</legend>
         <p class="card-subtitle mb-4">Un chef de département ne voit que les PV des filières cochées. Au moins une filière est obligatoire.</p>
 
-        @foreach ($filieres->groupBy('departement_id') as $groupe)
-            @php($premiere = $groupe->first())
-            <details class="mb-3 rounded-lg border border-default" @if ($loop->first) open @endif>
-                <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-default focus:outline-none focus:ring-2 focus:ring-primary">
-                    {{ $premiere->departement?->nom ?? 'Sans département' }}
-                </summary>
-                <div class="grid gap-2 border-t border-default px-4 py-4 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($groupe as $filiere)
-                        <label class="flex items-center gap-2 text-sm text-default">
-                            <input type="checkbox" name="filieres[]" value="{{ $filiere->id }}" class="form-check-input" @checked(in_array($filiere->id, $anciennes, true)) />
-                            {{ $filiere->code }} — {{ $filiere->nom }}
-                        </label>
-                    @endforeach
-                </div>
-            </details>
-        @endforeach
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ($filieres as $filiere)
+                <label class="flex items-start gap-3 rounded-lg border border-default px-4 py-3 text-sm text-default">
+                    <input type="checkbox" name="filieres[]" value="{{ $filiere->id }}" class="form-check-input mt-0.5" @checked(in_array($filiere->id, $anciennes, true)) />
+                    <span>{{ $filiere->code }} — {{ $filiere->nom }}</span>
+                </label>
+            @endforeach
+        </div>
 
         @error('filieres')
             <p class="mt-2 text-sm text-danger" role="alert">{{ $message }}</p>

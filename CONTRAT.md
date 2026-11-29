@@ -58,9 +58,9 @@ Toutes les tables ont `id` (bigint) + `timestamps` sauf mention contraire.
 
 **users** (table Laravel de base, modifiée) : `name`, `email` unique, `password`, `role` string(20) default `chef_departement`, `telephone` string(20) null, `is_active` boolean default true, `created_by` FK users null, `deleted_at` (softDeletes).
 
-**departements** : `code` string(20) unique, `nom` string.
+**filieres** : `code` string(20) (majuscules A-Z et chiffres seulement, jamais de `_` ni de `-`), `nom` string, `cycle` string(20) (valeurs de l'enum `Cycle`, §4), `annee_debut` smallint null, `annee_fin` smallint null (renseigné si la filière est fermée), `actif` boolean default true, `deleted_at`. Unique `(code, cycle)`. Il n'y a plus de table `departements` ni de colonne `departement_id` : les filières sont l'unique premier niveau.
 
-**filieres** : `departement_id` FK, `code` string(20) (majuscules A-Z et chiffres seulement, jamais de `_` ni de `-`), `nom` string, `cycle` string(20) (valeurs de l'enum `Cycle`, §4), `annee_debut` smallint null, `annee_fin` smallint null (renseigné si la filière est fermée), `actif` boolean default true, `deleted_at`. Unique `(code, cycle)`.
+Référentiels livrés par `ReferentielsSeeder` : `IG` (Informatique de Gestion, licence professionnelle) avec les sous-filières `AIP` (Analyse informatique et programmation) et `ARI` (Administration des réseaux informatiques), `STAT` (Statistiques) et `PLAN` (Planification). `UtilisateursCdSeeder` crée un compte CD par filière : Comlan Maurice pour IG, deux noms aléatoires pour STAT et PLAN, tous affectés à leur filière via `filiere_user`.
 
 **sous_filieres** : `filiere_id` FK, `code` string(20) (mêmes règles que filieres.code), `nom` string, `actif` boolean default true, `deleted_at`. Unique `(filiere_id, code)`.
 
@@ -147,7 +147,7 @@ Un CD n'a pas de sélecteur « filière globale » : son formulaire ne propose q
 
 | Dossier / fichier | Propriétaire |
 |---|---|
-| `app/Models/**`, `app/Enums/**`, `app/Policies/**`, `app/Providers/**`, `app/Http/Middleware/**`, `routes/**`, `bootstrap/app.php`, `composer.json`, `.env.example`, `config/activitylog.php`, `database/seeders/UtilisateurDaSeeder.php` (crée le compte DA initial), `database/seeders/DatabaseSeeder.php`, `app/Http/Controllers/Admin/UtilisateurController.php`, `app/Http/Controllers/Admin/AuditController.php`, `tests/Feature/Autorisation*`, `CONTRAT.md`, `.github/**` | **Dev A** (chef d'équipe / fondations) |
+| `app/Models/**`, `app/Enums/**`, `app/Policies/**`, `app/Providers/**`, `app/Http/Middleware/**`, `routes/**`, `bootstrap/app.php`, `composer.json`, `.env.example`, `config/activitylog.php`, `database/seeders/UtilisateurDaSeeder.php` (crée le compte DA initial), `database/seeders/UtilisateursCdSeeder.php` (crée les comptes CD), `database/seeders/DatabaseSeeder.php`, `app/Http/Controllers/Admin/UtilisateurController.php`, `app/Http/Controllers/Admin/AuditController.php`, `tests/Feature/Autorisation*`, `CONTRAT.md`, `.github/**` | **Dev A** (chef d'équipe / fondations) |
 | `database/migrations/**`, `database/factories/**`, `database/seeders/**` (sauf ceux de Dev A), `app/Http/Controllers/**` (sauf ceux de Dev A), `app/Http/Requests/**`, `app/Services/**`, `config/filesystems.php` | **Dev B** (Keryann : données & contrôleurs) |
 | `resources/views/**`, `resources/css/**`, `resources/js/**`, `lang/fr/**`, `docs/**` (MCD, UML, captures) | **Dev C** (Mouchfiq : vues & modélisation) |
 
@@ -187,22 +187,18 @@ Page `pv.depot-multiple` (vue `resources/views/pv/depot_multiple.blade.php`, scr
 `['filieres' => [['id', 'code', 'nom', 'cycle', 'sous_filieres' => [['id', 'code']]]], 'niveaux' => [['id', 'code', 'cycle']]]`
 6. Côté serveur PHP (XAMPP) : `upload_max_filesize` ≥ 20M et `post_max_size` ≥ 22M dans `php.ini`.
 
-## 9 quater. Encadrés « Règles à respecter » (aide affichée sur chaque page)
+## 9 quater. Règles de gestion (documentation, plus d'affichage dans l'interface)
 
-Chaque page affiche en haut un encadré visible (composant Blade `<x-aide>`, fond jaune pâle ou bleu pâle, icône d'information, repliable seulement sur les pages qui ne sont pas des pages de dépôt). Les textes sont centralisés dans `lang/fr/aide.php` (clé = nom de la route) pour qu'on les corrige en un seul endroit. Ils doivent rester conformes au contrat.
+Les encadrés « Règles à respecter » et les conseils ont été retirés de toutes les pages : composant `<x-aide>` et `lang/fr/aide.php` supprimés. Les règles sont désormais regroupées dans `docs/Guide_utilisation_Gestion_PV_ENEAM.docx`, document Word volontairement neutre, sans couleur. Ce document est la source de vérité :
 
-| Page | Règles à afficher |
-|---|---|
-| `pv.depot-multiple` | Encadré **toujours déplié et très visible** (couleur d'avertissement) : le format exact `FILIERE[-SOUSFILIERE]_NIVEAU_GROUPE_AAAA-MM-JJ.pdf` ; 3 exemples ; groupe = A à F, ou X s'il n'y a pas de groupe ; la date est celle de la délibération (AAAA-MM-JJ) ; l'année scolaire se choisit dans la page, pas dans le nom ; formats PDF, JPG, PNG, 20 Mo max par fichier ; un seul PV par classe et par année ; un fichier mal nommé n'est pas rejeté, il passe en rouge et se corrige dans le tableau. Un bloc dépliable « Codes utilisables » liste, d'après `$referentiels`, les codes de filières (avec leur cycle), de sous-filières et de niveaux que l'utilisateur a le droit d'utiliser. |
-| `pv.create` / `pv.edit` | Un seul PV par classe et par année ; le niveau doit correspondre au cycle de la filière ; la sous-filière ne se choisit que si la spécialisation existe ; groupe vide s'il n'y a pas de groupe ; date de délibération pas dans le futur ; fichier PDF, JPG ou PNG, 20 Mo max ; en modification, le fichier n'est à fournir que pour le remplacer. |
-| `pv.index` | Choisir au moins l'année pour affiner ; un chef de département ne voit que les PV de ses filières ; la recherche par matricule viendra dans une prochaine version. |
-| `pv.show` | Chaque consultation et chaque téléchargement est enregistré dans le journal d'audit. |
-| `pv.corbeille` | Les PV supprimés sont conservés ; seul le directeur adjoint peut les restaurer ; un PV supprimé ne bloque plus le dépôt d'un nouveau PV pour la même classe. |
-| `admin.utilisateurs.*` | Un chef de département ne voit que les filières qui lui sont affectées ; désactiver un compte plutôt que le supprimer ; ses PV restent conservés ; toutes ces actions sont journalisées. |
-| `admin.filieres.*`, `admin.sous-filieres.*` | Les codes sont en majuscules et chiffres uniquement, sans `_` ni `-`, car ils servent à lire les noms de fichiers ; changer un code rend invalides les noms de fichiers qui utilisaient l'ancien ; une filière rattachée à des PV ne se supprime pas, elle se désactive. |
-| `admin.annees.*`, `admin.departements.*` | Format du libellé `AAAA-AAAA` ; une année ou un département utilisé par des PV ne se supprime pas. |
-| `admin.audit.index` | Journal en lecture seule : il ne peut être ni modifié ni supprimé. |
-| Page de connexion | Pas d'inscription : les comptes sont créés par le directeur adjoint. |
+- comptes et connexion (pas d'inscription ; message exact « Identifiant ou mot de passe incorrect ») ;
+- rôles et périmètre (vue globale du DA, périmètre filières du CD) ;
+- filières et sous-filières (IG / AIP / ARI, STAT, PLAN) ;
+- dépôt simple et dépôt multiple (format de nommage, tailles, dates, groupes) ;
+- recherche, consultation, corbeille et journal d'audit ;
+- référentiels et années académiques.
+
+Aucune règle ni aucun conseil ne doit réapparaître dans l'interface.
 
 ## 10. Git
 
@@ -229,7 +225,7 @@ Quand une erreur apparaît, on identifie d'abord à qui appartient le fichier co
 | `Undefined variable $...` dans une vue | le contrôleur n'envoie pas la variable du §7, ou la vue en attend une autre | Dev B (contrôleur) ou Dev C (vue) : comparer au §7 |
 | Page « 403 » | droits : policy ou Gate | Dev A |
 | Erreur de validation inattendue | règle de la FormRequest (Dev B) ou nom de champ du formulaire différent du §7 (Dev C) | Dev B ou Dev C |
-| Erreur dans un seeder | `ReferentielsSeeder` : Dev B ; `UtilisateurDaSeeder` : Dev A | selon le fichier |
+| Erreur dans un seeder | `ReferentielsSeeder` : Dev B ; `UtilisateurDaSeeder` et `UtilisateursCdSeeder` : Dev A | selon le fichier |
 | Erreur `npm`, Vite, CSS | front | Dev C |
 | Conflit de fusion (merge/rebase) | deux personnes ont modifié le même fichier | on prévient les deux, le propriétaire tranche |
 | Version de PHP, `composer install` qui échoue | environnement : PHP 8.4 minimum | chacun chez soi ; si le problème persiste, Dev A |

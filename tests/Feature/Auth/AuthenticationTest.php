@@ -31,6 +31,15 @@ test('users can not authenticate with invalid password', function () {
     $this->assertGuest();
 });
 
+test('the invalid credentials message is in French', function () {
+    $user = User::factory()->create();
+
+    $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ])->assertSessionHasErrors(['email' => 'Identifiant ou mot de passe incorrect']);
+});
+
 test('users can logout', function () {
     $user = User::factory()->create();
 

@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\Cycle;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -19,7 +18,6 @@ class Filiere extends Model
     protected $table = 'filieres';
 
     protected $fillable = [
-        'departement_id',
         'code',
         'nom',
         'cycle',
@@ -34,11 +32,6 @@ class Filiere extends Model
             'cycle' => Cycle::class,
             'actif' => 'boolean',
         ];
-    }
-
-    public function departement(): BelongsTo
-    {
-        return $this->belongsTo(Departement::class);
     }
 
     public function sousFilieres(): HasMany
@@ -69,7 +62,7 @@ class Filiere extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['departement_id', 'code', 'nom', 'cycle', 'annee_debut', 'annee_fin', 'actif'])
+            ->logOnly(['code', 'nom', 'cycle', 'annee_debut', 'annee_fin', 'actif'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges()
             ->useLogName('referentiel');

@@ -10,7 +10,6 @@
         'admin.utilisateurs.index' => 'Utilisateurs',
         'admin.utilisateurs.create' => 'Créer un compte',
         'admin.utilisateurs.edit' => 'Modifier un compte',
-        'admin.departements.index' => 'Départements',
         'admin.filieres.index' => 'Filières',
         'admin.sous-filieres.index' => 'Sous-filières',
         'admin.annees.index' => 'Années académiques',

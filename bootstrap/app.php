@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\VerifierCompteActif;
+use App\Http\Middleware\VerifierRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'actif' => VerifierCompteActif::class,
+            'role' => VerifierRole::class,
+        ]);
+
+        $middleware->web(append: [
+            VerifierCompteActif::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

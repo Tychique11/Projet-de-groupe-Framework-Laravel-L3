@@ -1,7 +1,5 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
-
-    $response->assertStatus(200);
+it('redirige vers la connexion quand le tableau de bord est protege', function () {
+    $this->get('/')->assertRedirect(route('login'));
 });

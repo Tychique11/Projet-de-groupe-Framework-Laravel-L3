@@ -2,7 +2,6 @@
 
 use App\Enums\Cycle;
 use App\Enums\RoleNom;
-use App\Models\Departement;
 use App\Models\Filiere;
 use App\Models\Pv;
 use App\Models\User;
@@ -10,13 +9,7 @@ use Illuminate\Support\Facades\Gate;
 
 function creerFiliereAutorisationPv(string $code): Filiere
 {
-    $departement = Departement::query()->firstOrCreate(
-        ['code' => 'PVTEST'],
-        ['nom' => 'Département PV test']
-    );
-
     return Filiere::query()->create([
-        'departement_id' => $departement->id,
         'code' => $code,
         'nom' => 'Filière '.$code,
         'cycle' => Cycle::Licence->value,

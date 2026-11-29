@@ -1,4 +1,3 @@
-@props(['referentiels' => null])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -17,17 +16,23 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="app-shell bg-subtle font-sans text-default antialiased">
-        <div x-data="{ menuOuvert: false }" @ouvrir-menu.window="menuOuvert = true" @keydown.escape.window="menuOuvert = false" class="min-h-dvh bg-subtle">
+        <div
+            x-data="{ menuOuvert: false }"
+            x-init="menuOuvert = window.innerWidth >= 1024"
+            @ouvrir-menu.window="menuOuvert = true"
+            @keydown.escape.window="menuOuvert = false"
+            class="min-h-dvh bg-subtle"
+        >
             <div x-show="menuOuvert" x-cloak @click="menuOuvert = false" class="fixed inset-0 z-20 bg-neutral/40 lg:hidden" aria-hidden="true"></div>
 
-            <div class="lg:grid lg:grid-cols-[var(--sidebar-width)_1fr]">
+            <div class="transition-[grid-template-columns] duration-200 lg:grid" :class="menuOuvert ? 'lg:grid-cols-[var(--sidebar-width)_1fr]' : 'lg:grid-cols-[1fr]'">
                 <x-sidebar />
 
-                <div class="flex min-h-dvh min-w-0 flex-col">
+                <div class="flex min-h-dvh min-w-0 flex-col" @click="menuOuvert = false">
                     <x-topbar />
 
                     @isset($header)
-                        <header class="border-b border-default bg-default px-4 py-6 sm:px-6 lg:px-8">
+                        <header class="border-b border-default bg-default px-4 py-8 sm:px-6 lg:px-8">
                             <div class="mx-auto w-full max-w-7xl">
                                 <x-fil-ariane />
                                 {{ $header }}
@@ -35,9 +40,8 @@
                         </header>
                     @endisset
 
-                    <main class="grow p-4 sm:p-6 lg:p-8">
+                    <main class="grow p-5 sm:p-8 lg:p-10">
                         <div class="mx-auto w-full max-w-7xl">
-                            <x-aide :referentiels="$referentiels" />
                             <x-alerte />
                             {{ $slot }}
                         </div>

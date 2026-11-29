@@ -1,16 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-start justify-between gap-6">
-            <div>
-                <h2 class="text-[2rem] leading-[1.2] font-bold text-default">Rechercher un PV</h2>
-                <p class="mt-2 mb-0 text-muted">Retrouvez les procès-verbaux par année, filière, niveau ou classe.</p>
-            </div>
-            @can('create', App\Models\Pv::class)
-                <x-actions label="Actions de la recherche">
-                    <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">Dépôt multiple</x-bouton>
-                    <x-bouton :href="route('pv.create')">Déposer un PV</x-bouton>
-                </x-actions>
-            @endcan
+        <div>
+            <h2 class="text-[2rem] leading-[1.2] font-bold text-default">Rechercher un PV</h2>
+            <p class="mt-2 mb-0 text-muted">Retrouvez les procès-verbaux par année, filière, niveau ou classe.</p>
         </div>
     </x-slot>
 

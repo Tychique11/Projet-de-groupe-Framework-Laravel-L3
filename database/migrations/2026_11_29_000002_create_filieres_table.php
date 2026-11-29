@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('filieres', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('departement_id')->constrained('departements');
             $table->string('code', 20);
             $table->string('nom');
             $table->string('cycle', 20);

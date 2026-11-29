@@ -1,5 +1,4 @@
 <x-guest-layout titre="Mot de passe oublié">
-    <x-aide route="password.request" />
 
     <p class="mb-5 text-sm leading-relaxed text-muted">Saisissez votre adresse électronique pour recevoir un lien de réinitialisation.</p>
 

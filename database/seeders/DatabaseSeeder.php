@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ReferentielsSeeder::class,
             UtilisateurDaSeeder::class,
+            UtilisateursCdSeeder::class,
         ]);
     }
 }

@@ -256,36 +256,6 @@
     color: var(--text-color-muted);
 }
 
-.aide {
-    border: 1px solid var(--color-primary-light);
-    border-radius: 8px;
-    background-color: var(--color-primary-lighter);
-}
-
-.aide--depot {
-    border-color: var(--color-warning);
-    background-color: var(--color-warning-lighter);
-    box-shadow: 0 2px 10px 0 rgb(243 204 92 / 0.2);
-}
-
-.aide-icone,
-.aide-titre,
-.aide-texte {
-    color: var(--color-primary-darker);
-}
-
-.aide--depot .aide-icone,
-.aide--depot .aide-titre,
-.aide--depot .aide-texte {
-    color: var(--color-warning-darker);
-}
-
-.aide code {
-    border: 1px solid var(--border-color-default);
-    border-radius: 4px;
-    background-color: var(--background-color-default);
-}
-
 .alerte {
     border: 1px solid;
     border-radius: 8px;

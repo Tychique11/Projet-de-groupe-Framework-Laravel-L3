@@ -24,7 +24,6 @@
                     <tr>
                         <th scope="col">Code</th>
                         <th scope="col">Nom</th>
-                        <th scope="col">Département</th>
                         <th scope="col">Cycle</th>
                         <th scope="col">Statut</th>
                         <th scope="col">Actions</th>
@@ -35,7 +34,6 @@
                         <tr>
                             <td><span class="badge badge-primary">{{ $filiere->code }}</span></td>
                             <td class="font-medium text-default">{{ $filiere->nom }}</td>
-                            <td>{{ $filiere->departement?->nom ?? '—' }}</td>
                             <td><x-badge-statut statut="cycle">{{ $filiere->cycle->libelle() }}</x-badge-statut></td>
                             <td><x-badge-statut :statut="$filiere->actif ? 'actif' : 'inactif'" /></td>
                             <td>

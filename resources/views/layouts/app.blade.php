@@ -1,36 +1,55 @@
+@props(['referentiels' => null])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="description" content="Gestion et recherche des procès-verbaux de délibération de l'ENEAM">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>PV ENEAM — Gestion des procès-verbaux</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="icon" type="image/svg+xml" href="{{ asset('template/images/logo.svg') }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <body class="app-shell bg-subtle font-sans text-default antialiased">
+        <div x-data="{ menuOuvert: false }" @ouvrir-menu.window="menuOuvert = true" @keydown.escape.window="menuOuvert = false" class="min-h-dvh bg-subtle">
+            <div x-show="menuOuvert" x-cloak @click="menuOuvert = false" class="fixed inset-0 z-20 bg-neutral/40 lg:hidden" aria-hidden="true"></div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <div class="lg:grid lg:grid-cols-[var(--sidebar-width)_1fr]">
+                <x-sidebar />
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <div class="flex min-h-dvh min-w-0 flex-col">
+                    <x-topbar />
+
+                    @isset($header)
+                        <header class="border-b border-default bg-default px-4 py-6 sm:px-6 lg:px-8">
+                            <div class="mx-auto w-full max-w-7xl">
+                                <x-fil-ariane />
+                                {{ $header }}
+                            </div>
+                        </header>
+                    @endisset
+
+                    <main class="grow p-4 sm:p-6 lg:p-8">
+                        <div class="mx-auto w-full max-w-7xl">
+                            <x-aide :referentiels="$referentiels" />
+                            <x-alerte />
+                            {{ $slot }}
+                        </div>
+                    </main>
+
+                    <footer class="mt-auto flex flex-col items-center justify-between gap-2 px-4 pb-6 text-muted sm:flex-row sm:px-6 lg:px-8">
+                        <p class="mb-0">ENEAM, Gestion des PV de délibération</p>
+                        <p class="mb-0">{{ now()->year }}</p>
+                    </footer>
+                </div>
+            </div>
         </div>
+        @stack('scripts')
     </body>
 </html>

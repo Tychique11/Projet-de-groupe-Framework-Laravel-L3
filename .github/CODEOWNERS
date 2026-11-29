@@ -1,0 +1,39 @@
+# Propriétaires des fichiers — voir CONTRAT.md §8.
+# La dernière règle qui correspond s'applique.
+
+# Dev B (règles générales, avant les exceptions Dev A)
+/database/migrations/ @Bradley346
+/database/factories/ @Bradley346
+/database/seeders/ @Bradley346
+/app/Http/Controllers/ @Bradley346
+/app/Http/Requests/ @Bradley346
+/app/Services/ @Bradley346
+/config/filesystems.php @Bradley346
+
+# Dev C
+/resources/views/ @mouchfiqatchade2-creator
+/resources/css/ @mouchfiqatchade2-creator
+/resources/js/ @mouchfiqatchade2-creator
+/lang/fr/ @mouchfiqatchade2-creator
+/docs/ @mouchfiqatchade2-creator
+
+# Dev A
+/app/Models/ @Tychique11
+/app/Enums/ @Tychique11
+/app/Policies/ @Tychique11
+/app/Providers/ @Tychique11
+/app/Http/Middleware/ @Tychique11
+/app/Listeners/ @Tychique11
+/app/Http/Controllers/Admin/UtilisateurController.php @Tychique11
+/app/Http/Controllers/Admin/AuditController.php @Tychique11
+/routes/ @Tychique11
+/bootstrap/app.php @Tychique11
+/composer.json @Tychique11
+/.env.example @Tychique11
+/config/activitylog.php @Tychique11
+/database/seeders/UtilisateurDaSeeder.php @Tychique11
+/database/seeders/DatabaseSeeder.php @Tychique11
+/tests/Feature/Autorisation* @Tychique11
+/CONTRAT.md @Tychique11
+/README.md @Tychique11
+/.github/ @Tychique11

@@ -1,59 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des PV de délibération — ENEAM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application Laravel de dépôt, de consultation et d'archivage des procès-verbaux de délibération de l'ENEAM.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 13 / PHP 8.4 minimum
+- MySQL (base locale `bd_gestion_pv`)
+- Blade + Vite, Breeze (Blade) sans inscription publique
+- `spatie/laravel-activitylog` 5 pour le journal d'audit
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+La source de vérité commune est [`CONTRAT.md`](CONTRAT.md) : rôles, schéma, routes, variables de vues et règles Git.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Rôles
 
-## Learning Laravel
+- **Directeur adjoint (`da`)** : création/gestion des comptes chefs de département, référentiels, corbeille, journal d'audit, accès à tous les PV.
+- **Chef de département (`chef_departement`)** : PV des seules filières qui lui sont affectées (table `filiere_user`). Aucun accès à l'administration.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Le compte initial du directeur adjoint est créé par `database/seeders/UtilisateurDaSeeder.php` à partir des variables `DA_NOM`, `DA_EMAIL` et `DA_MOT_DE_PASSE` définies dans `.env` uniquement (jamais commitées).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation locale (XAMPP / PowerShell)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Renseigner dans `.env` : accès MySQL (`DB_*`), puis `DA_NOM`, `DA_EMAIL` et `DA_MOT_DE_PASSE`. Vérifier que MySQL est démarré, puis :
 
-## Contributing
+```powershell
+php artisan migrate:fresh --seed
+php artisan serve
+npm run dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Le disque privé des PV (`config/filesystems.php`, disque `pv`) écrit dans `storage/app/private/pv`. Les fichiers ne sont jamais servis publiquement : l'accès passe par les routes `pv.apercu` et `pv.telecharger`, protégées par la `PvPolicy`.
 
-## Code of Conduct
+## Tests
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+php artisan test
+```
 
-## Security Vulnerabilities
+Les tests utilisent SQLite en mémoire (`phpunit.xml`) : ils ne touchent pas à la base MySQL locale.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Journal d'audit
 
-## License
+- Journal `connexion` : `connexion_reussie`, `deconnexion`, `connexion_echouee` (sans mot de passe journalisé).
+- Journal `utilisateur` : création, modification, changement de filières, suppression, bascule et restauration des comptes.
+- Journal `pv` : consultations, téléchargements et modifications des PV.
+- Consultation en lecture seule : `GET /admin/audit`, réservée au directeur adjoint.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Projet-de-groupe-Framework-Laravel-L3
+## Travail en équipe
+
+- Branches `feat/<initiales>/<sujet>`, pull request vers `develop`, une relecture minimum par une autre personne.
+- Ne jamais pousser directement sur `develop` ou `main`, ni utiliser `git push --force`.
+- Ne jamais committer `.env`, `vendor/` ni `node_modules/`.
+- Formater uniquement ses propres fichiers : `vendor/bin/pint <dossiers à soi>`.
+- `CONTRAT.md` §8 indique le propriétaire de chaque dossier.
+
+## Environnement
+
+L'extension PHP `intl` est nécessaire pour les commandes d'affichage `php artisan db:show` / `db:table`. Son absence n'empêche ni l'application, ni les migrations, ni les tests.

@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('filieres', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('departement_id')->constrained('departements');
+            $table->string('code', 20);
+            $table->string('nom');
+            $table->string('cycle', 20);
+            $table->smallInteger('annee_debut')->nullable();
+            $table->smallInteger('annee_fin')->nullable();
+            $table->boolean('actif')->default(true);
+            $table->timestamps();
+            $table->softDeletes();
+            $table->unique(['code', 'cycle']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('filieres');
+    }
+};

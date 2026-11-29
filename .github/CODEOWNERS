@@ -32,6 +32,7 @@
 /.env.example @Tychique11
 /config/activitylog.php @Tychique11
 /database/seeders/UtilisateurDaSeeder.php @Tychique11
+/database/seeders/UtilisateursCdSeeder.php @Tychique11
 /database/seeders/DatabaseSeeder.php @Tychique11
 /tests/Feature/Autorisation* @Tychique11
 /CONTRAT.md @Tychique11

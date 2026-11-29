@@ -2,7 +2,6 @@
 
 use App\Enums\Cycle;
 use App\Enums\RoleNom;
-use App\Models\Departement;
 use App\Models\Filiere;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
@@ -14,13 +13,7 @@ use Spatie\Activitylog\Models\Activity;
 
 function creerFilierePourTest(string $code): Filiere
 {
-    $departement = Departement::query()->firstOrCreate(
-        ['code' => 'TST'],
-        ['nom' => 'Département de test']
-    );
-
     return Filiere::query()->create([
-        'departement_id' => $departement->id,
         'code' => $code,
         'nom' => 'Filière '.$code,
         'cycle' => Cycle::Licence->value,

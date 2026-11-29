@@ -1,4 +1,4 @@
-<x-app-layout :referentiels="$referentiels">
+<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-start justify-between gap-6">
             <div>

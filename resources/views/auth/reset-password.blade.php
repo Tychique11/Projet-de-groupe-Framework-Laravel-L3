@@ -1,5 +1,4 @@
 <x-guest-layout titre="Nouveau mot de passe">
-    <x-aide route="password.reset" />
 
     <form method="POST" action="{{ route('password.store') }}">
         @csrf

@@ -1,5 +1,4 @@
 <x-guest-layout titre="Confirmation du mot de passe">
-    <x-aide route="password.confirm" />
 
     <p class="mb-5 text-sm leading-relaxed text-muted">Confirmez votre mot de passe pour accéder à cette zone sécurisée.</p>
 

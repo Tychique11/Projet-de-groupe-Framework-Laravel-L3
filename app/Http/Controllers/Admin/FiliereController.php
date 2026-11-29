@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\Cycle;
 use App\Http\Controllers\Controller;
-use App\Models\Departement;
 use App\Models\Filiere;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +20,6 @@ class FiliereController extends Controller
         $this->authorize('gerer-referentiels');
 
         $filieres = Filiere::query()
-            ->with('departement')
             ->orderBy('code')
             ->orderBy('cycle')
             ->paginate(15);
@@ -90,7 +88,6 @@ class FiliereController extends Controller
         }
 
         return [
-            'departement_id' => ['required', 'integer', 'exists:departements,id'],
             'code' => ['required', 'string', 'max:20', 'regex:/^[A-Z0-9]+$/', $codeUnique],
             'nom' => ['required', 'string', 'max:255'],
             'cycle' => ['required', Rule::enum(Cycle::class)],
@@ -103,7 +100,6 @@ class FiliereController extends Controller
     private function donneesFormulaire(): array
     {
         return [
-            'departements' => Departement::query()->orderBy('code')->get(),
             'cycles' => array_map(
                 fn (Cycle $cycle) => ['value' => $cycle->value, 'libelle' => $cycle->libelle()],
                 Cycle::cases()
@@ -114,8 +110,6 @@ class FiliereController extends Controller
     private function messages(): array
     {
         return [
-            'departement_id.required' => 'Le département est obligatoire.',
-            'departement_id.exists' => 'Le département sélectionné n’existe pas.',
             'code.required' => 'Le code est obligatoire.',
             'code.max' => 'Le code ne doit pas dépasser 20 caractères.',
             'code.regex' => 'Le code doit contenir uniquement des majuscules et des chiffres.',

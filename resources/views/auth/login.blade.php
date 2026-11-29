@@ -55,8 +55,5 @@
         </x-actions>
     </form>
 
-    <div class="mt-6">
-        <x-aide route="login" :ouvert="true" />
-    </div>
-    <p class="mt-3 mb-0 text-center text-sm text-muted">Mot de passe oublié ? Contactez le directeur adjoint.</p>
+    <p class="mt-6 mb-0 text-center text-sm text-muted">Mot de passe oublié ? Contactez le directeur adjoint.</p>
 </x-guest-layout>

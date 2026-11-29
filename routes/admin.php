@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Admin\AnneeAcademiqueController;
 use App\Http\Controllers\Admin\AuditController;
-use App\Http\Controllers\Admin\DepartementController;
 use App\Http\Controllers\Admin\FiliereController;
 use App\Http\Controllers\Admin\SousFiliereController;
 use App\Http\Controllers\Admin\UtilisateurController;
@@ -17,10 +16,6 @@ Route::patch('utilisateurs/{id}/restaurer', [UtilisateurController::class, 'rest
 
 Route::resource('utilisateurs', UtilisateurController::class)
     ->parameters(['utilisateurs' => 'utilisateur']);
-
-Route::resource('departements', DepartementController::class)
-    ->except('show')
-    ->parameters(['departements' => 'departement']);
 
 Route::resource('filieres', FiliereController::class)
     ->except('show')

@@ -11,15 +11,6 @@
     @endif
 
     <div class="grid gap-6 md:grid-cols-2">
-        <x-champ
-            name="departement_id"
-            label="Département"
-            type="select"
-            :options="$departements->pluck('nom', 'id')->all()"
-            vide="Choisir un département"
-            required
-            :valeur="old('departement_id', $filiere->departement_id ?? null)"
-        />
         <x-champ name="code" label="Code" required :valeur="old('code', $filiere->code ?? null)" aide="Majuscules et chiffres uniquement, sans tiret bas ni tiret." />
         <x-champ name="nom" label="Nom de la filière" required :valeur="old('nom', $filiere->nom ?? null)" />
         <x-champ

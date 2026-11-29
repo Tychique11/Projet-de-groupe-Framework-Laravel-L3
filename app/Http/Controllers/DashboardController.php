@@ -12,8 +12,8 @@ class DashboardController extends Controller
         $utilisateur = auth()->user();
 
         $stats = [
-            'total_pv' => Pv::query()->count(),
-            'pv_par_filiere' => Pv::query()
+            'total_pv' => Pv::accessiblePar($utilisateur)->count(),
+            'pv_par_filiere' => Pv::accessiblePar($utilisateur)
                 ->selectRaw('filiere_id, COUNT(*) as total')
                 ->groupBy('filiere_id')
                 ->with('filiere')

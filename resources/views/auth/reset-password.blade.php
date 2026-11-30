@@ -15,7 +15,10 @@
         </div>
 
         <x-actions label="Actions du formulaire" class="mt-6">
-            <x-bouton type="submit" class="w-full">Réinitialiser le mot de passe</x-bouton>
+            <x-bouton type="submit" class="w-full">
+                <x-icone name="restaurer" class="size-4" />
+                Réinitialiser le mot de passe
+            </x-bouton>
         </x-actions>
     </form>
 </x-guest-layout>

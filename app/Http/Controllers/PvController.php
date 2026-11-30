@@ -146,6 +146,7 @@ class PvController extends Controller
     public function update(UpdatePvRequest $requete, Pv $pv): RedirectResponse
     {
         $donnees = $requete->validated();
+        $ancienChemin = $pv->fichier_path;
 
         if (isset($donnees['fichier'])) {
             $infosFichier = app(PvStockageService::class)->enregistrer(
@@ -158,6 +159,10 @@ class PvController extends Controller
 
         unset($donnees['fichier']);
         $pv->update($donnees);
+
+        if (isset($donnees['fichier_path']) && $donnees['fichier_path'] !== $ancienChemin) {
+            Storage::disk('pv')->delete($ancienChemin);
+        }
 
         return redirect()->route('pv.show', $pv)->with('succes', 'Le PV a été modifié.');
     }

@@ -18,7 +18,10 @@
                     <h1 class="card-title mb-3">Page introuvable</h1>
                     <p class="card-subtitle mb-6">La page demandée n'existe pas ou a été déplacée.</p>
                     <x-actions label="Actions de la page" align="center">
-                        <x-bouton :href="route('dashboard')">Retour au tableau de bord</x-bouton>
+                        <x-bouton :href="route('dashboard')">
+                            <x-icone name="chevron" class="size-4" />
+                            Retour au tableau de bord
+                        </x-bouton>
                     </x-actions>
                 </div>
             </div>

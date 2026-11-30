@@ -6,7 +6,10 @@
                 <p class="mt-2 mb-0 text-muted">Renseignez l'identification et joignez le document de délibération.</p>
             </div>
             <x-actions label="Actions du dépôt">
-                <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">Dépôt multiple</x-bouton>
+                <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">
+                    <x-icone name="fichier" class="size-4" />
+                    Dépôt multiple
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>

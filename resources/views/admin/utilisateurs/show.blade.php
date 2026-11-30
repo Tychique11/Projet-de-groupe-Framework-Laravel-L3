@@ -54,7 +54,10 @@
 
     @can('gerer-utilisateurs')
         <x-actions label="Actions du compte" class="mt-6">
-            <x-bouton :href="route('admin.utilisateurs.index')" couleur="secondaire">Retour à la liste</x-bouton>
+            <x-bouton :href="route('admin.utilisateurs.index')" couleur="secondaire">
+                <x-icone name="chevron" class="size-4" />
+                Retour à la liste
+            </x-bouton>
             @if ($utilisateur->trashed())
                 <x-modal-confirmation
                     :id="'restaurer-utilisateur-show-' . $utilisateur->id"
@@ -63,9 +66,10 @@
                     :action="route('admin.utilisateurs.restaurer', $utilisateur->id)"
                     methode="PATCH"
                     libelle="Restaurer"
-                    couleur="secondaire"
+                    couleur="restaurer"
                     :compact="true"
                 >
+                    <x-icone name="restaurer" class="size-4" />
                     Restaurer
                 </x-modal-confirmation>
             @elseif ($utilisateur->id !== auth()->id())
@@ -76,10 +80,16 @@
                     :action="route('admin.utilisateurs.basculer', $utilisateur)"
                     methode="PATCH"
                     libelle="{{ $utilisateur->is_active ? 'Désactiver' : 'Activer' }}"
-                    :couleur="$utilisateur->is_active ? 'danger' : 'secondaire'"
+                    :couleur="$utilisateur->is_active ? 'desactiver' : 'activer'"
                     :compact="true"
                 >
-                    {{ $utilisateur->is_active ? 'Désactiver' : 'Activer' }}
+                    @if ($utilisateur->is_active)
+                        <x-icone name="oeil-barre" class="size-4" />
+                        Désactiver
+                    @else
+                        <x-icone name="restaurer" class="size-4" />
+                        Activer
+                    @endif
                 </x-modal-confirmation>
                 <x-modal-confirmation
                     :id="'supprimer-utilisateur-show-' . $utilisateur->id"
@@ -88,12 +98,17 @@
                     :action="route('admin.utilisateurs.destroy', $utilisateur)"
                     methode="DELETE"
                     libelle="Supprimer"
+                    couleur="supprimer"
                     :compact="true"
                 >
+                    <x-icone name="corbeille" class="size-4" />
                     Supprimer
                 </x-modal-confirmation>
             @endif
-            <x-bouton :href="route('admin.utilisateurs.edit', $utilisateur)">Modifier le compte</x-bouton>
+            <x-bouton :href="route('admin.utilisateurs.edit', $utilisateur)" couleur="modifier">
+                <x-icone name="modifier" class="size-4" />
+                Modifier le compte
+            </x-bouton>
         </x-actions>
     @endcan
 </x-app-layout>

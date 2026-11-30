@@ -58,8 +58,14 @@
         </div>
 
         <x-actions label="Actions des filtres" class="mt-6" bordure>
-            <x-bouton :href="route('pv.index')" couleur="secondaire">Réinitialiser</x-bouton>
-            <x-bouton type="submit">Rechercher</x-bouton>
+            <x-bouton :href="route('pv.index')" couleur="secondaire">
+                <x-icone name="fermer" class="size-4" />
+                Réinitialiser
+            </x-bouton>
+            <x-bouton type="submit">
+                <x-icone name="recherche" class="size-4" />
+                Rechercher
+            </x-bouton>
         </x-actions>
     </div>
 </form>

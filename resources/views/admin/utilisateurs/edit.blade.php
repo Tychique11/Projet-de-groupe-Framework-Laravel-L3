@@ -5,7 +5,10 @@
                 <h2 class="text-[2rem] leading-[1.2] font-bold text-default">Modifier le compte de {{ $utilisateur->name }}</h2>
             </div>
             <x-actions label="Actions de la modification">
-                <x-bouton :href="route('admin.utilisateurs.show', $utilisateur)" couleur="secondaire">Voir le compte</x-bouton>
+                <x-bouton :href="route('admin.utilisateurs.show', $utilisateur)" couleur="voir">
+                    <x-icone name="oeil" class="size-4" />
+                    Voir le compte
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>

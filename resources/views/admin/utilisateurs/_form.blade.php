@@ -54,7 +54,13 @@
     </fieldset>
 
     <x-actions label="Actions du formulaire" class="mt-8" bordure>
-        <x-bouton :href="route('admin.utilisateurs.index')" couleur="secondaire">Annuler</x-bouton>
-        <x-bouton type="submit">{{ $libelle }}</x-bouton>
+        <x-bouton :href="route('admin.utilisateurs.index')" couleur="secondaire">
+            <x-icone name="fermer" class="size-4" />
+            Annuler
+        </x-bouton>
+        <x-bouton type="submit" couleur="enregistrer">
+            <x-icone name="enregistrer" class="size-4" />
+            {{ $libelle }}
+        </x-bouton>
     </x-actions>
 </form>

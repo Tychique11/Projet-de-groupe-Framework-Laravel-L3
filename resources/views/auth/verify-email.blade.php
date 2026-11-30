@@ -11,14 +11,20 @@
     <form method="POST" action="{{ route('verification.send') }}">
         @csrf
         <x-actions label="Actions de la vérification">
-            <x-bouton type="submit" class="w-full">Renvoyer le lien de vérification</x-bouton>
+            <x-bouton type="submit" class="w-full">
+                <x-icone name="chevron" class="size-4" />
+                Renvoyer le lien de vérification
+            </x-bouton>
         </x-actions>
     </form>
 
     <form method="POST" action="{{ route('logout') }}" class="mt-4">
         @csrf
         <x-actions label="Actions de la session">
-            <button type="submit" class="link-primary text-sm">Déconnexion</button>
+            <x-bouton type="submit" couleur="secondaire" class="w-full">
+                <x-icone name="deconnexion" class="size-4" />
+                Déconnexion
+            </x-bouton>
         </x-actions>
     </form>
 </x-guest-layout>

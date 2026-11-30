@@ -6,7 +6,10 @@
                 <p class="mt-2 mb-0 text-muted">Modifiez vos informations personnelles et votre mot de passe.</p>
             </div>
             <x-actions label="Actions du profil">
-                <x-bouton :href="route('dashboard')" couleur="secondaire">Retour au tableau de bord</x-bouton>
+                <x-bouton :href="route('dashboard')" couleur="secondaire">
+                    <x-icone name="chevron" class="size-4" />
+                    Retour au tableau de bord
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>

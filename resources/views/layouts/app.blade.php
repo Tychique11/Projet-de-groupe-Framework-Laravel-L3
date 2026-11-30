@@ -21,32 +21,34 @@
             x-init="menuOuvert = window.innerWidth >= 1024"
             @ouvrir-menu.window="menuOuvert = true"
             @keydown.escape.window="menuOuvert = false"
-            class="min-h-dvh"
+            class="h-dvh overflow-hidden"
         >
             <div x-show="menuOuvert" x-cloak @click="menuOuvert = false" class="fixed inset-0 z-20 bg-neutral/40 lg:hidden" aria-hidden="true"></div>
 
-            <div class="transition-[grid-template-columns] duration-200 lg:grid" :class="menuOuvert ? 'lg:grid-cols-[var(--sidebar-width)_1fr]' : 'lg:grid-cols-[1fr]'">
+            <div class="grid h-dvh overflow-hidden transition-[grid-template-columns] duration-200 lg:grid" :class="menuOuvert ? 'lg:grid-cols-[var(--sidebar-width)_1fr]' : 'lg:grid-cols-[1fr]'">
                 <x-sidebar />
 
-                <div class="flex min-h-dvh min-w-0 flex-col" @click="menuOuvert = false">
+                <div class="flex min-h-0 min-w-0 flex-col" @click="menuOuvert = false">
                     <x-topbar />
 
-                    @isset($header)
-                        <header class="page-header border-b border-default px-4 py-8 sm:px-6 lg:px-8">
+                    <div class="min-h-0 grow overflow-y-auto">
+                        @isset($header)
+                            <header class="page-header border-b border-default px-4 py-8 sm:px-6 lg:px-8">
+                                <div class="mx-auto w-full max-w-7xl">
+                                    {{ $header }}
+                                </div>
+                            </header>
+                        @endisset
+
+                        <main class="p-5 sm:p-8 lg:p-10">
                             <div class="mx-auto w-full max-w-7xl">
-                                {{ $header }}
+                                <x-alerte />
+                                {{ $slot }}
                             </div>
-                        </header>
-                    @endisset
+                        </main>
+                    </div>
 
-                    <main class="grow p-5 sm:p-8 lg:p-10">
-                        <div class="mx-auto w-full max-w-7xl">
-                            <x-alerte />
-                            {{ $slot }}
-                        </div>
-                    </main>
-
-                    <footer class="mt-auto flex flex-col items-center justify-between gap-2 border-t border-default px-4 pb-6 pt-4 text-muted sm:flex-row sm:px-6 lg:px-8">
+                    <footer class="flex shrink-0 flex-col items-center justify-between gap-2 border-t border-default bg-subtle px-4 pb-6 pt-4 text-muted sm:flex-row sm:px-6 lg:px-8">
                         <p class="mb-0">ENEAM, Gestion des PV de délibération</p>
                         <p class="mb-0">{{ now()->year }}</p>
                     </footer>

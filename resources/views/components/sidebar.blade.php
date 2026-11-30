@@ -4,7 +4,7 @@
 @endphp
 <aside
     id="sidebar"
-    class="fixed inset-y-0 start-0 z-30 flex w-(--sidebar-width) flex-col border-e border-default bg-default transition-transform duration-200 lg:static lg:z-auto lg:min-h-dvh lg:self-stretch"
+    class="fixed inset-y-0 start-0 z-30 flex w-(--sidebar-width) flex-col border-e border-default bg-default transition-transform duration-200 lg:relative lg:z-auto lg:h-dvh lg:self-stretch"
     :class="menuOuvert ? 'translate-x-0' : '-translate-x-full lg:hidden'"
     tabindex="-1"
     aria-label="Navigation principale"

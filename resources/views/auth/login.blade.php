@@ -1,15 +1,4 @@
 <x-guest-layout>
-    @if ($errors->any())
-        <div class="alerte alerte-erreur mb-6 rounded-lg border px-4 py-3 text-sm" role="alert">
-            <p class="mb-1 font-semibold">La connexion a échoué.</p>
-            <ul class="mb-0 list-inside list-disc space-y-1">
-                @foreach ($errors->all() as $erreur)
-                    <li>{{ $erreur }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <form method="POST" action="{{ route('login') }}" x-data="{ visible: false }" class="flex flex-col">
         @csrf
 

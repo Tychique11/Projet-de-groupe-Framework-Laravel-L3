@@ -643,6 +643,15 @@ body {
     background: linear-gradient(90deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0));
 }
 
+#sidebar nav {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#sidebar nav::-webkit-scrollbar {
+    display: none;
+}
+
 #sidebar a {
     text-decoration-line: none;
 }

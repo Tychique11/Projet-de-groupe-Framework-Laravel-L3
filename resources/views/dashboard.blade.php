@@ -1,27 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-start justify-between gap-6">
-            <div>
-                <h2 class="text-[2rem] leading-[1.2] font-bold text-default">Tableau de bord</h2>
-                <p class="mt-2 mb-0 text-muted">Vue d'ensemble des procès-verbaux de délibération.</p>
-            </div>
-            <x-actions label="Actions du tableau de bord">
-                <x-bouton :href="route('pv.index')" couleur="secondaire">
-                    <x-icone name="recherche" class="size-4" />
-                    Rechercher
-                </x-bouton>
-                @can('create', App\Models\Pv::class)
-                    <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">
-                        <x-icone name="fichier" class="size-4" />
-                        Dépôt multiple
-                    </x-bouton>
-                    <x-bouton :href="route('pv.create')">
-                        <x-icone name="ajout" class="size-4" />
-                        Déposer un PV
-                    </x-bouton>
-                @endcan
-            </x-actions>
-        </div>
+        <h2 class="text-[2rem] leading-[1.2] font-bold text-default">Tableau de bord</h2>
+        <p class="mt-2 mb-0 text-muted">Vue d'ensemble des procès-verbaux de délibération.</p>
     </x-slot>
 
     <section class="bandeau-bienvenue mb-4 p-6 sm:p-8" aria-labelledby="bienvenue-titre">
@@ -56,41 +36,6 @@
             <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-success-darker">{{ $stats['derniers_pv']->count() }}</p>
         </x-carte>
     </div>
-
-    <x-carte titre="Accès rapides" sous-titre="Les outils les plus utilisés" class="mt-3.5">
-        <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <a href="{{ route('pv.index') }}" class="raccourci">
-                <x-icone name="recherche" class="size-6 shrink-0" />
-                <span>
-                    <span class="block text-sm font-semibold">Rechercher</span>
-                    <span class="block text-xs text-muted">Trouver un PV</span>
-                </span>
-            </a>
-            @can('create', App\Models\Pv::class)
-                <a href="{{ route('pv.create') }}" class="raccourci">
-                    <x-icone name="ajout" class="size-6 shrink-0" />
-                    <span>
-                        <span class="block text-sm font-semibold">Dépôt simple</span>
-                        <span class="block text-xs text-muted">Ajouter un PV</span>
-                    </span>
-                </a>
-                <a href="{{ route('pv.depot-multiple') }}" class="raccourci">
-                    <x-icone name="fichier" class="size-6 shrink-0" />
-                    <span>
-                        <span class="block text-sm font-semibold">Dépôt multiple</span>
-                        <span class="block text-xs text-muted">Ajouter plusieurs PV</span>
-                    </span>
-                </a>
-            @endcan
-            <a href="{{ route('profile.edit') }}" class="raccourci">
-                <x-icone name="profil" class="size-6 shrink-0" />
-                <span>
-                    <span class="block text-sm font-semibold">Mon profil</span>
-                    <span class="block text-xs text-muted">Gérer mon compte</span>
-                </span>
-            </a>
-        </div>
-    </x-carte>
 
     <div class="mt-3.5 grid gap-3 xl:grid-cols-2">
         <x-carte titre="PV par filière" sous-titre="Répartition des procès-verbaux">

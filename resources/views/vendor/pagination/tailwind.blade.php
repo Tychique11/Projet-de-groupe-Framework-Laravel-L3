@@ -13,9 +13,9 @@
 
         <ul class="flex flex-wrap items-center gap-1">
             @if ($paginator->onFirstPage())
-                <li><span class="btn btn-outline-neutral min-w-0!" aria-disabled="true">Précédent</span></li>
+                <li><span class="btn btn-outline-neutral min-w-0!" aria-disabled="true"><x-icone name="chevron-gauche" class="size-4" />Précédent</span></li>
             @else
-                <li><a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="btn btn-outline-neutral min-w-0!">Précédent</a></li>
+                <li><a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="btn btn-outline-neutral min-w-0!"><x-icone name="chevron-gauche" class="size-4" />Précédent</a></li>
             @endif
 
             @foreach ($elements as $element)
@@ -35,9 +35,9 @@
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next" class="btn btn-outline-neutral min-w-0!">Suivant</a></li>
+                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next" class="btn btn-outline-neutral min-w-0!">Suivant<x-icone name="chevron" class="size-4" /></a></li>
             @else
-                <li><span class="btn btn-outline-neutral min-w-0!" aria-disabled="true">Suivant</span></li>
+                <li><span class="btn btn-outline-neutral min-w-0!" aria-disabled="true">Suivant<x-icone name="chevron" class="size-4" /></span></li>
             @endif
         </ul>
     </nav>

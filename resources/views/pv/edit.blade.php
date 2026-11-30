@@ -6,7 +6,10 @@
                 <p class="mt-2 mb-0 text-muted">Corrigez l'identification ou remplacez le document si nécessaire.</p>
             </div>
             <x-actions label="Actions de la modification">
-                <x-bouton :href="route('pv.show', $pv)" couleur="secondaire">Voir le PV</x-bouton>
+                <x-bouton :href="route('pv.show', $pv)" couleur="voir">
+                    <x-icone name="oeil" class="size-4" />
+                    Voir le PV
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>

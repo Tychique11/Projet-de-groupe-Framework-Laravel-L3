@@ -51,7 +51,10 @@
         </label>
 
         <x-actions label="Actions de la connexion" class="mt-6">
-            <x-bouton type="submit" class="w-full">Se connecter</x-bouton>
+            <x-bouton type="submit" class="w-full">
+                <x-icone name="chevron" class="size-4" />
+                Se connecter
+            </x-bouton>
         </x-actions>
     </form>
 

@@ -9,7 +9,7 @@
     $espacement = $compact ? 'gap-x-3 gap-y-2' : 'gap-3';
 @endphp
 <div
-    {{ $attributes->merge(['class' => "flex flex-wrap items-center {$alignement} {$espacement}" . ($bordure ? ' border-t border-default pt-6' : '')]) }}
+    {{ $attributes->merge(['class' => "actions-zone flex flex-wrap items-center {$alignement} {$espacement}" . ($compact ? ' actions-compact' : '') . ($bordure ? ' actions-avec-bordure border-t border-default' : '')]) }}
     role="group"
     aria-label="{{ $label }}"
 >

@@ -16,9 +16,15 @@
                 <p class="mt-2 mb-0 text-muted">{{ $pv->fichier_nom_original }} · {{ $pv->fichier_taille_lisible }}</p>
             </div>
             <x-actions label="Actions du PV">
-                <x-bouton :href="route('pv.index')" couleur="secondaire">Retour à la liste</x-bouton>
+                <x-bouton :href="route('pv.index')" couleur="secondaire">
+                    <x-icone name="chevron" class="size-4" />
+                    Retour à la liste
+                </x-bouton>
                 @can('update', $pv)
-                    <x-bouton :href="route('pv.edit', $pv)" couleur="secondaire">Modifier</x-bouton>
+                    <x-bouton :href="route('pv.edit', $pv)" couleur="modifier">
+                        <x-icone name="modifier" class="size-4" />
+                        Modifier
+                    </x-bouton>
                 @endcan
                 @can('delete', $pv)
                     <x-modal-confirmation
@@ -28,12 +34,16 @@
                         :action="route('pv.destroy', $pv)"
                         methode="DELETE"
                         libelle="Supprimer"
-                        :compact="true"
+                        couleur="supprimer"
                     >
+                        <x-icone name="corbeille" class="size-4" />
                         Supprimer
                     </x-modal-confirmation>
                 @endcan
-                <x-bouton :href="route('pv.telecharger', $pv)">Télécharger</x-bouton>
+                <x-bouton :href="route('pv.telecharger', $pv)" couleur="telecharger">
+                    <x-icone name="telecharger" class="size-4" />
+                    Télécharger
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>

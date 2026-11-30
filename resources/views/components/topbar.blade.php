@@ -1,12 +1,24 @@
-<header class="sticky top-0 z-10 flex h-(--topbar-height) items-center gap-4 border-b border-default bg-default px-4 sm:px-6 lg:px-8">
-    <button type="button" @click.stop="menuOuvert = ! menuOuvert" :aria-expanded="menuOuvert" aria-controls="sidebar" aria-label="Afficher ou masquer le menu" class="btn btn-icon size-auto p-0 text-muted transition-colors hover:text-default">
-        <x-icone name="menu" class="size-5" />
-    </button>
+<header class="topbar sticky top-0 z-10 flex h-(--topbar-height) items-center gap-4 border-b px-4 sm:px-6 lg:px-8">
+    <div class="flex shrink-0 items-center border-e border-default pe-3 sm:pe-4">
+        <button
+            type="button"
+            @click.stop="menuOuvert = ! menuOuvert"
+            :aria-expanded="menuOuvert"
+            :class="{ 'menu-bascule-ouvert': menuOuvert }"
+            aria-controls="sidebar"
+            aria-label="Afficher ou masquer le menu"
+            class="menu-bascule flex size-11 flex-col items-center justify-center gap-1 rounded-[10px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </div>
 
     <h1 class="sr-only">Gestion des PV</h1>
 
     <div class="ms-auto" x-data="{ ouvert: false }" @keydown.escape.window="ouvert = false">
-        <button type="button" @click.stop="ouvert = ! ouvert" :aria-expanded="ouvert" aria-haspopup="true" aria-label="Compte de {{ Auth::user()->name }}" class="flex size-11 items-center justify-center rounded-full text-default transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <button type="button" @click.stop="ouvert = ! ouvert" :aria-expanded="ouvert" aria-haspopup="true" aria-label="Compte de {{ Auth::user()->name }}" class="topbar-avatar flex size-11 items-center justify-center rounded-full transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <x-icone name="profil" class="size-10" />
         </button>
 

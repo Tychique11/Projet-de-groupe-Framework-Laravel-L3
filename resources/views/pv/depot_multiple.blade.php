@@ -6,7 +6,10 @@
                 <p class="mt-2 mb-0 text-muted">Préparez plusieurs PV en une seule page, puis déposez-les les uns après les autres.</p>
             </div>
             <x-actions label="Actions du dépôt multiple">
-                <x-bouton :href="route('pv.create')" couleur="secondaire">Dépôt simple</x-bouton>
+                <x-bouton :href="route('pv.create')" couleur="secondaire">
+                    <x-icone name="ajout" class="size-4" />
+                    Dépôt simple
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>
@@ -64,7 +67,10 @@
                 <input id="fichiers-pv" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="sr-only" aria-label="Parcourir les fichiers">
             </div>
             <div class="mt-4 flex flex-wrap items-center gap-3">
-                <x-bouton id="bouton-parcourir" type="button" couleur="secondaire">Parcourir</x-bouton>
+                <x-bouton id="bouton-parcourir" type="button" couleur="secondaire">
+                    <x-icone name="fichier" class="size-4" />
+                    Parcourir
+                </x-bouton>
                 <p id="selection-fichiers" class="mb-0 text-sm text-muted" role="status" aria-live="polite">Aucun fichier sélectionné.</p>
             </div>
         </section>
@@ -92,7 +98,7 @@
                         <th scope="col">Date de délibération</th>
                         <th scope="col">Statut</th>
                         <th scope="col">Détail des erreurs</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="lignes-depot"></tbody>
@@ -111,8 +117,14 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <p id="resume-depot" class="mb-0 text-sm text-muted" role="status" aria-live="polite">Aucun fichier sélectionné.</p>
                     <x-actions label="Actions de validation du dépôt">
-                        <x-bouton :href="route('pv.index')" couleur="secondaire">Annuler</x-bouton>
-                        <x-bouton id="bouton-depot" type="button" :disabled="true">Déposer</x-bouton>
+                        <x-bouton :href="route('pv.index')" couleur="secondaire">
+                            <x-icone name="fermer" class="size-4" />
+                            Annuler
+                        </x-bouton>
+                        <x-bouton id="bouton-depot" type="button" couleur="enregistrer" :disabled="true">
+                            <x-icone name="enregistrer" class="size-4" />
+                            Déposer
+                        </x-bouton>
                     </x-actions>
                 </div>
             </div>

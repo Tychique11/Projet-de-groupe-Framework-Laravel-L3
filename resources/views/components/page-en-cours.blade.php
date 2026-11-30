@@ -11,7 +11,10 @@
         <p class="mt-4 mb-1 text-lg font-semibold text-default">Page en cours de préparation</p>
         <p class="mb-0 text-sm text-muted">{{ $description }}</p>
         <x-actions label="Actions de la page" align="center" class="mt-6" bordure>
-            <x-bouton :href="route('dashboard')" couleur="secondaire">Retour au tableau de bord</x-bouton>
+            <x-bouton :href="route('dashboard')" couleur="secondaire">
+                <x-icone name="chevron" class="size-4" />
+                Retour au tableau de bord
+            </x-bouton>
         </x-actions>
     </section>
 </x-app-layout>

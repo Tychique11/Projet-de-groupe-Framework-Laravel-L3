@@ -7,7 +7,10 @@
             </div>
             @can('gerer-referentiels')
                 <x-actions label="Actions des années académiques">
-                    <x-bouton :href="route('admin.annees.create')">Ajouter une année</x-bouton>
+                    <x-bouton :href="route('admin.annees.create')">
+                        <x-icone name="ajout" class="size-4" />
+                        Ajouter une année
+                    </x-bouton>
                 </x-actions>
             @endcan
         </div>
@@ -26,7 +29,7 @@
                         <th scope="col">Début</th>
                         <th scope="col">Fin</th>
                         <th scope="col">PV</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,7 +42,10 @@
                             <td>
                                 @can('gerer-referentiels')
                                     <x-actions compact :label="'Actions pour l’année ' . $annee->libelle">
-                                        <a class="text-link" href="{{ route('admin.annees.edit', $annee) }}">Modifier</a>
+                                        <x-bouton :href="route('admin.annees.edit', $annee)" couleur="modifier" :compact="true">
+                                            <x-icone name="modifier" class="size-3.5" />
+                                            Modifier
+                                        </x-bouton>
                                         <x-modal-confirmation
                                             :id="'supprimer-annee-' . $annee->id"
                                             titre="Supprimer cette année"
@@ -47,8 +53,10 @@
                                             :action="route('admin.annees.destroy', $annee)"
                                             methode="DELETE"
                                             libelle="Supprimer"
+                                            couleur="supprimer"
                                             :compact="true"
                                         >
+                                            <x-icone name="corbeille" class="size-3.5" />
                                             Supprimer
                                         </x-modal-confirmation>
                                     </x-actions>

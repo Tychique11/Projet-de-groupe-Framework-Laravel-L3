@@ -6,10 +6,13 @@
 
     <x-champ name="email" label="Adresse électronique" type="email" :valeur="old('email', $user->email)" required autocomplete="username" />
 
-    <x-actions label="Actions du profil" bordure>
-        <x-bouton type="submit">Enregistrer le profil</x-bouton>
+    <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Actions du profil">
+        <x-bouton type="submit" couleur="enregistrer">
+            <x-icone name="enregistrer" class="size-4" />
+            Enregistrer le profil
+        </x-bouton>
         @if (session('status') === 'profile-updated')
             <p x-data="{ visible: true }" x-show="visible" x-init="setTimeout(() => visible = false, 2000)" class="mb-0 text-sm text-success" role="status">Enregistré.</p>
         @endif
-    </x-actions>
+    </div>
 </form>

@@ -18,7 +18,10 @@
                     <h1 class="card-title mb-3">Erreur serveur</h1>
                     <p class="card-subtitle mb-6">Une erreur inattendue est survenue. Réessayez dans quelques instants.</p>
                     <x-actions label="Actions de la page" align="center">
-                        <x-bouton :href="route('dashboard')">Retour au tableau de bord</x-bouton>
+                        <x-bouton :href="route('dashboard')">
+                            <x-icone name="chevron" class="size-4" />
+                            Retour au tableau de bord
+                        </x-bouton>
                     </x-actions>
                 </div>
             </div>

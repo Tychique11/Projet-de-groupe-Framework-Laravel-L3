@@ -4,8 +4,27 @@
         'primaire' => 'btn btn-primary',
         'secondaire' => 'btn btn-outline-neutral',
         'danger' => 'btn btn-danger',
+        'info' => 'btn btn-info',
+        'succes' => 'btn btn-success',
+        'attention' => 'btn btn-warning',
+        'restaurer' => 'btn btn-success',
+        'activer' => 'btn btn-success',
+        'desactiver' => 'btn btn-danger',
+        'supprimer' => 'btn btn-danger',
     ];
     $classeBouton = ($couleurs[$couleur] ?? $couleurs['danger']) . ($compact ? ' btn-compact' : '');
+    $icones = [
+        'primaire' => 'enregistrer',
+        'secondaire' => 'enregistrer',
+        'danger' => 'corbeille',
+        'info' => 'oeil',
+        'succes' => 'restaurer',
+        'attention' => 'info',
+        'restaurer' => 'restaurer',
+        'activer' => 'restaurer',
+        'desactiver' => 'oeil-barre',
+        'supprimer' => 'corbeille',
+    ];
 @endphp
 <div x-data="{ ouvert: false }">
     <button type="button" @click="ouvert = true" {{ $attributes->merge(['class' => $classeBouton]) }}>
@@ -21,8 +40,14 @@
                     @method($methode)
                 @endif
                 <x-actions label="Actions de la confirmation" class="mt-6">
-                    <x-bouton type="button" couleur="secondaire" @click="ouvert = false">Annuler</x-bouton>
-                    <x-bouton type="submit" :couleur="$couleur">{{ $libelle }}</x-bouton>
+                    <x-bouton type="button" couleur="secondaire" @click="ouvert = false">
+                        <x-icone name="fermer" class="size-4" />
+                        Annuler
+                    </x-bouton>
+                    <x-bouton type="submit" :couleur="$couleur">
+                        <x-icone name="{{ $icones[$couleur] ?? 'enregistrer' }}" class="size-4" />
+                        {{ $libelle }}
+                    </x-bouton>
                 </x-actions>
             </form>
         </div>

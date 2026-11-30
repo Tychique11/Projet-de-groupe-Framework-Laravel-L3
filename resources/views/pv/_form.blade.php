@@ -100,8 +100,14 @@
     </div>
 
     <x-actions label="Actions du formulaire" class="mt-8" bordure>
-        <x-bouton :href="route('pv.index')" couleur="secondaire">Annuler</x-bouton>
-        <x-bouton type="submit" x-bind:disabled="envoi">Enregistrer</x-bouton>
+        <x-bouton :href="route('pv.index')" couleur="secondaire">
+            <x-icone name="fermer" class="size-4" />
+            Annuler
+        </x-bouton>
+        <x-bouton type="submit" couleur="enregistrer" x-bind:disabled="envoi">
+            <x-icone name="enregistrer" class="size-4" />
+            Enregistrer
+        </x-bouton>
     </x-actions>
 </form>
 

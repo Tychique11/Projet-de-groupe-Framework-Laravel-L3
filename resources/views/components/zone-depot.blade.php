@@ -78,7 +78,10 @@
         >
     </div>
     <div class="mt-3 flex flex-wrap items-center gap-3">
-        <x-bouton :id="$boutonId" type="button" couleur="secondaire" @click="$refs.fichier.click()">Parcourir</x-bouton>
+        <x-bouton :id="$boutonId" type="button" couleur="secondaire" @click="$refs.fichier.click()">
+            <x-icone name="fichier" class="size-4" />
+            Parcourir
+        </x-bouton>
         <p class="mb-0 text-sm text-muted" role="status" aria-live="polite" x-text="nom ? nom + ' (' + taille + ')' : 'Aucun fichier sélectionné.'"></p>
     </div>
     @if ($aide)

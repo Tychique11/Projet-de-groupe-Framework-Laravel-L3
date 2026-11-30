@@ -30,7 +30,7 @@
                         <th scope="col">Classe</th>
                         <th scope="col">Date de délibération</th>
                         <th scope="col">Déposé par</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,12 +46,24 @@
                             <td>
                                 <x-actions compact :label="'Actions pour le PV ' . $pv->id">
                                     @can('view', $pv)
-                                        <a class="text-link" href="{{ route('pv.show', $pv) }}">Voir</a>
-                                        <a class="text-link" href="{{ route('pv.apercu', $pv) }}" target="_blank" rel="noopener" aria-label="Aperçu du PV {{ $pv->filiere?->code ?? '—' }} {{ $pv->niveau?->code ?? '—' }}">Aperçu</a>
-                                        <a class="text-link" href="{{ route('pv.telecharger', $pv) }}">Télécharger</a>
+                                        <x-bouton :href="route('pv.show', $pv)" couleur="voir" :compact="true">
+                                            <x-icone name="oeil" class="size-3.5" />
+                                            Voir
+                                        </x-bouton>
+                                        <x-bouton :href="route('pv.apercu', $pv)" couleur="apercu" :compact="true" target="_blank" rel="noopener" aria-label="Aperçu du PV {{ $pv->filiere?->code ?? '—' }} {{ $pv->niveau?->code ?? '—' }}">
+                                            <x-icone name="fichier" class="size-3.5" />
+                                            Aperçu
+                                        </x-bouton>
+                                        <x-bouton :href="route('pv.telecharger', $pv)" couleur="telecharger" :compact="true">
+                                            <x-icone name="telecharger" class="size-3.5" />
+                                            Télécharger
+                                        </x-bouton>
                                     @endcan
                                     @can('update', $pv)
-                                        <a class="text-link" href="{{ route('pv.edit', $pv) }}">Modifier</a>
+                                        <x-bouton :href="route('pv.edit', $pv)" couleur="modifier" :compact="true">
+                                            <x-icone name="modifier" class="size-3.5" />
+                                            Modifier
+                                        </x-bouton>
                                     @endcan
                                     @can('delete', $pv)
                                         <x-modal-confirmation
@@ -61,8 +73,10 @@
                                             :action="route('pv.destroy', $pv)"
                                             methode="DELETE"
                                             libelle="Supprimer"
+                                            couleur="supprimer"
                                             :compact="true"
                                         >
+                                            <x-icone name="corbeille" class="size-3.5" />
                                             Supprimer
                                         </x-modal-confirmation>
                                     @endcan

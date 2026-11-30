@@ -6,28 +6,91 @@
                 <p class="mt-2 mb-0 text-muted">Vue d'ensemble des procès-verbaux de délibération.</p>
             </div>
             <x-actions label="Actions du tableau de bord">
-                <x-bouton :href="route('pv.index')" couleur="secondaire">Rechercher</x-bouton>
+                <x-bouton :href="route('pv.index')" couleur="secondaire">
+                    <x-icone name="recherche" class="size-4" />
+                    Rechercher
+                </x-bouton>
                 @can('create', App\Models\Pv::class)
-                    <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">Dépôt multiple</x-bouton>
-                    <x-bouton :href="route('pv.create')">Déposer un PV</x-bouton>
+                    <x-bouton :href="route('pv.depot-multiple')" couleur="secondaire">
+                        <x-icone name="fichier" class="size-4" />
+                        Dépôt multiple
+                    </x-bouton>
+                    <x-bouton :href="route('pv.create')">
+                        <x-icone name="ajout" class="size-4" />
+                        Déposer un PV
+                    </x-bouton>
                 @endcan
             </x-actions>
         </div>
     </x-slot>
 
+    <section class="bandeau-bienvenue mb-4 p-6 sm:p-8" aria-labelledby="bienvenue-titre">
+        <div class="flex flex-wrap items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <span class="badge-clair">
+                    <x-icone name="dashboard" class="size-4" />
+                    Espace de gestion ENEAM
+                </span>
+                <h3 id="bienvenue-titre" class="mt-4 mb-2 text-[1.75rem] leading-tight font-bold">Bienvenue dans l'espace PV</h3>
+                <p class="mb-0 text-sm leading-relaxed">Retrouvez vos procès-verbaux, suivez les dépôts et accédez rapidement aux outils de gestion.</p>
+            </div>
+            @can('create', App\Models\Pv::class)
+                <x-bouton :href="route('pv.create')" class="bouton-sur-fond-bleu">
+                    <x-icone name="ajout" class="size-4" />
+                    Déposer un PV
+                </x-bouton>
+            @endcan
+        </div>
+    </section>
+
     <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        <x-carte titre="Total des PV" sous-titre="Procès-verbaux enregistrés">
-            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-default">{{ $stats['total_pv'] }}</p>
+        <x-carte titre="Total des PV" sous-titre="Procès-verbaux enregistrés" icone="pv">
+            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-primary-darker">{{ $stats['total_pv'] }}</p>
         </x-carte>
 
-        <x-carte titre="Filières concernées" sous-titre="Filières avec au moins un PV">
-            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-default">{{ $stats['pv_par_filiere']->count() }}</p>
+        <x-carte titre="Filières concernées" sous-titre="Filières avec au moins un PV" icone="referentiels" accent="info">
+            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-info-darker">{{ $stats['pv_par_filiere']->count() }}</p>
         </x-carte>
 
-        <x-carte titre="Derniers dépôts" sous-titre="PV les plus récemment ajoutés">
-            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-default">{{ $stats['derniers_pv']->count() }}</p>
+        <x-carte titre="Derniers dépôts" sous-titre="PV les plus récemment ajoutés" icone="ajout" accent="succes">
+            <p class="mt-3 mb-0 text-[2.0625rem] leading-none font-bold text-success-darker">{{ $stats['derniers_pv']->count() }}</p>
         </x-carte>
     </div>
+
+    <x-carte titre="Accès rapides" sous-titre="Les outils les plus utilisés" class="mt-3.5">
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <a href="{{ route('pv.index') }}" class="raccourci">
+                <x-icone name="recherche" class="size-6 shrink-0" />
+                <span>
+                    <span class="block text-sm font-semibold">Rechercher</span>
+                    <span class="block text-xs text-muted">Trouver un PV</span>
+                </span>
+            </a>
+            @can('create', App\Models\Pv::class)
+                <a href="{{ route('pv.create') }}" class="raccourci">
+                    <x-icone name="ajout" class="size-6 shrink-0" />
+                    <span>
+                        <span class="block text-sm font-semibold">Dépôt simple</span>
+                        <span class="block text-xs text-muted">Ajouter un PV</span>
+                    </span>
+                </a>
+                <a href="{{ route('pv.depot-multiple') }}" class="raccourci">
+                    <x-icone name="fichier" class="size-6 shrink-0" />
+                    <span>
+                        <span class="block text-sm font-semibold">Dépôt multiple</span>
+                        <span class="block text-xs text-muted">Ajouter plusieurs PV</span>
+                    </span>
+                </a>
+            @endcan
+            <a href="{{ route('profile.edit') }}" class="raccourci">
+                <x-icone name="profil" class="size-6 shrink-0" />
+                <span>
+                    <span class="block text-sm font-semibold">Mon profil</span>
+                    <span class="block text-xs text-muted">Gérer mon compte</span>
+                </span>
+            </a>
+        </div>
+    </x-carte>
 
     <div class="mt-3.5 grid gap-3 xl:grid-cols-2">
         <x-carte titre="PV par filière" sous-titre="Répartition des procès-verbaux">

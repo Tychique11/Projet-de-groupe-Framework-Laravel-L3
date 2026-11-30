@@ -6,7 +6,10 @@
                 <p class="mt-2 mb-0 text-muted">Les procès-verbaux supprimés sont conservés et peuvent être restaurés.</p>
             </div>
             <x-actions label="Actions de la corbeille">
-                <x-bouton :href="route('pv.index')" couleur="secondaire">Retour à la liste</x-bouton>
+                <x-bouton :href="route('pv.index')" couleur="secondaire">
+                    <x-icone name="chevron" class="size-4" />
+                    Retour à la liste
+                </x-bouton>
             </x-actions>
         </div>
     </x-slot>
@@ -30,7 +33,7 @@
                         <th scope="col">Année</th>
                         <th scope="col">Supprimé par</th>
                         <th scope="col">Supprimé le</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -52,9 +55,10 @@
                                             :action="route('pv.restaurer', $pv->id)"
                                             methode="PATCH"
                                             libelle="Restaurer"
-                                            couleur="primaire"
+                                            couleur="restaurer"
                                             :compact="true"
                                         >
+                                            <x-icone name="restaurer" class="size-3.5" />
                                             Restaurer
                                         </x-modal-confirmation>
                                     @endcan

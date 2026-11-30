@@ -21,7 +21,7 @@
             x-init="menuOuvert = window.innerWidth >= 1024"
             @ouvrir-menu.window="menuOuvert = true"
             @keydown.escape.window="menuOuvert = false"
-            class="min-h-dvh bg-subtle"
+            class="min-h-dvh"
         >
             <div x-show="menuOuvert" x-cloak @click="menuOuvert = false" class="fixed inset-0 z-20 bg-neutral/40 lg:hidden" aria-hidden="true"></div>
 
@@ -32,9 +32,8 @@
                     <x-topbar />
 
                     @isset($header)
-                        <header class="border-b border-default bg-default px-4 py-8 sm:px-6 lg:px-8">
+                        <header class="page-header border-b border-default px-4 py-8 sm:px-6 lg:px-8">
                             <div class="mx-auto w-full max-w-7xl">
-                                <x-fil-ariane />
                                 {{ $header }}
                             </div>
                         </header>
@@ -47,7 +46,7 @@
                         </div>
                     </main>
 
-                    <footer class="mt-auto flex flex-col items-center justify-between gap-2 px-4 pb-6 text-muted sm:flex-row sm:px-6 lg:px-8">
+                    <footer class="mt-auto flex flex-col items-center justify-between gap-2 border-t border-default px-4 pb-6 pt-4 text-muted sm:flex-row sm:px-6 lg:px-8">
                         <p class="mb-0">ENEAM, Gestion des PV de délibération</p>
                         <p class="mb-0">{{ now()->year }}</p>
                     </footer>

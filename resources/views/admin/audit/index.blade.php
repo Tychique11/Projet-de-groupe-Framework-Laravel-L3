@@ -44,8 +44,14 @@
         </div>
         @can('voir-audit')
             <x-actions label="Actions des filtres" class="mt-6" bordure>
-                <x-bouton :href="route('admin.audit.index')" couleur="secondaire">Réinitialiser</x-bouton>
-                <x-bouton type="submit">Filtrer</x-bouton>
+                <x-bouton :href="route('admin.audit.index')" couleur="secondaire">
+                    <x-icone name="fermer" class="size-4" />
+                    Réinitialiser
+                </x-bouton>
+                <x-bouton type="submit">
+                    <x-icone name="recherche" class="size-4" />
+                    Filtrer
+                </x-bouton>
             </x-actions>
         @endcan
     </form>

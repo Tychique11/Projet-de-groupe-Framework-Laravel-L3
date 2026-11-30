@@ -14,11 +14,14 @@
 
         <x-champ name="password_confirmation" label="Confirmer le nouveau mot de passe" type="password" autocomplete="new-password" :erreurs="$errors->updatePassword->get('password_confirmation')" />
 
-        <x-actions label="Actions du mot de passe">
-            <x-bouton type="submit">Modifier le mot de passe</x-bouton>
+        <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Actions du mot de passe">
+            <x-bouton type="submit" couleur="modifier">
+                <x-icone name="modifier" class="size-4" />
+                Modifier le mot de passe
+            </x-bouton>
             @if (session('status') === 'password-updated')
                 <p x-data="{ visible: true }" x-show="visible" x-init="setTimeout(() => visible = false, 2000)" class="text-sm text-success">Enregistré.</p>
             @endif
-        </x-actions>
+        </div>
     </form>
 </section>
